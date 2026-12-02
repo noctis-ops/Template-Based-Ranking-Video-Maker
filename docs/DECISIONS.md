@@ -91,7 +91,17 @@ whole timeline sample-accurate.
 4.x, which rejects both `-fps_mode` and `apad=whole_dur`. Probing keeps one code
 path instead of a version table.
 
-## 7. Text: one layout function, two renderers
+## 7. Text: one layout function, two renderers, one drawing routine
+
+**Capture path:** at export time the app loads a hidden, offscreen Chromium window
+running `src/renderer/overlay.html`, posts it the exact `OverlaySpec` the preview
+uses, and the page draws it with **the same `drawSpec()` function the Skia
+rasterizer uses** (`src/shared/previewDraw.ts`) onto a canvas, answering with a
+transparent PNG. The PNG is verified (size, real alpha); any failure (no window,
+timeout, lost alpha) logs the reason and falls back to the Skia rasterizer, so an
+export is never blocked by the capture path. `Workspace.setOverlayCapture`
+injects the capture; tests inject the Skia renderer directly.
+
 
 **Decision:** `layoutElement()` → `textOp()` produces absolute positions
 (`x`, `y`, per-line baselines, per-run cursor positions). The DOM preview maps
