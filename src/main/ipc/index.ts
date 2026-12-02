@@ -1,4 +1,4 @@
-import { ipcMain, dialog, BrowserWindow, shell } from 'electron'
+import { app, ipcMain, dialog, BrowserWindow, shell } from 'electron'
 import path from 'node:path'
 import fs from 'node:fs'
 import type { Slot, VideoInstance } from '@shared/schema'
@@ -318,6 +318,11 @@ export function registerIpc(deps: IpcDeps): void {
       })
   )
 
+  ipcMain.handle('app:quit', () => {
+    app.quit()
+    return { ok: true }
+  })
+
   ipcMain.handle('render:cancel', (_e, jobId: string) =>
     guard(logger, 'ipc:render.cancel', () => ws.cancelRender(jobId))
   )
@@ -332,7 +337,6 @@ export function registerIpc(deps: IpcDeps): void {
   ipcMain.handle('urls:media', (_e, key: string, rel: string, version?: string) =>
     assetUrl('media', [key, rel], version)
   )
-  ipcMain.handle('urls:font', (_e, file: string) => assetUrl('font', [file]))
 
   void TemplateSchema
   void BrowserWindow
