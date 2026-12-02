@@ -144,7 +144,21 @@ not referenced by any instance **and** the folder is older than 30 days.
 Remove/Replace works. The 30-day window keeps recently used media warm and avoids
 deleting something a user is about to re-open.
 
-## 11. Packaging
+## 11. Startup prerequisites are checked, not assumed
+
+**Decision:** `npm run dev` / `npm start` run `scripts/ensure-electron.mjs` first.
+It looks for the real Electron binary (`node_modules/electron/path.txt` →
+`dist/<binary>`) and, when it is missing, runs Electron's own `install.js`
+directly — not `npm rebuild` — so an `ignore-scripts` npm config cannot skip the
+download again. `npm run doctor` checks Node, dependencies, the Electron binary,
+FFmpeg, fonts, the starter template and the data roots in one pass.
+
+**Reason:** when npm skips install scripts (or `node_modules` is copied between
+machines) electron-vite fails with `Error: Electron uninstall`, which looks like an
+application bug but is a missing binary. A one-line prerequisite check turns it
+into either a working `npm run dev` or an actionable message (proxy / CA / mirror).
+
+## 12. Packaging
 
 **Decision:** electron-builder + NSIS per-user (`perMachine: false`,
 `allowElevation: false`, `oneClick: false`), FFmpeg/fonts/starter template shipped
@@ -156,7 +170,7 @@ and tells the user where it is; the app never writes to Program Files.
 installer uses electron-builder's default. Add `build/icon.ico` (256×256) and set
 `win.icon` if branding is wanted.
 
-## 12. Testing strategy
+## 13. Testing strategy
 
 | Suite | Command | What it proves |
 | --- | --- | --- |

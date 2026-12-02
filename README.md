@@ -28,10 +28,15 @@ Template → Video Instance → Preview → FFmpeg → MP4
 ## Quick start (from source)
 
 ```bash
-npm install            # also copies the bundled fonts (postinstall)
+npm install            # downloads Electron + copies the bundled fonts (postinstall)
 npm run setup:ffmpeg   # fetches ffmpeg + ffprobe into resources/bin
+npm run doctor         # optional: verifies every prerequisite and prints fixes
 npm run dev            # launches the app with hot reload
 ```
+
+`npm run dev` first runs `scripts/ensure-electron.mjs`, which makes sure the
+Electron **binary** is really on disk (npm can skip that download — see
+[Troubleshooting](#troubleshooting)) and fetches it if it is missing.
 
 Other useful scripts:
 
@@ -122,10 +127,37 @@ spawned as a child process. Full notices: [`resources/licenses/README.md`](resou
 
 | Symptom | Fix |
 | --- | --- |
+| `npm run dev` → `Error: Electron uninstall` | the Electron binary was never downloaded (see below). Run `node scripts/ensure-electron.mjs`, then `npm run dev` |
 | Red banner "FFmpeg not found" | `npm run setup:ffmpeg`, or point the app at an existing `ffmpeg.exe` via **Locate FFmpeg** |
 | "Preparing preview…" stays on a clip | the proxy is still encoding; export is unaffected |
 | Arabic text looks wrong | the element must use Cairo (or a font with Arabic glyphs); letter spacing is ignored for Arabic on purpose |
 | Export fails with a log | the dialog shows the error code and **Show log** opens the render log |
+
+### `Error: Electron uninstall` when running `npm run dev`
+
+`npm install` normally downloads the Electron runtime into
+`node_modules/electron/dist` and records it in `node_modules/electron/path.txt`.
+electron-vite reads that file; when it is missing it reports `Electron uninstall`
+(its own wording), which really means "the Electron binary is not installed".
+
+This happens when npm skipped install scripts, when the download failed, or when
+`node_modules` was copied/cloned from another machine or drive.
+
+```bash
+node scripts/ensure-electron.mjs   # downloads the binary for the installed version
+npm run dev                        # or: npm rebuild electron
+```
+
+If the download itself fails behind a corporate network:
+
+| Situation | Setting |
+| --- | --- |
+| HTTP proxy | `set HTTPS_PROXY=http://user:pass@host:port` |
+| TLS interception (self-signed root) | `set NODE_EXTRA_CA_CERTS=C:\path\to\corp-root.pem` |
+| Mirror required | `set ELECTRON_MIRROR=https://your-mirror.example.com/electron/` |
+| npm runs with `ignore-scripts` | `npm config set ignore-scripts false` |
+
+`npm run doctor` reports this and every other prerequisite in one pass.
 
 ## Development notes
 

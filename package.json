@@ -7,9 +7,9 @@
   "license": "UNLICENSED",
   "main": "./out/main/index.js",
   "scripts": {
-    "dev": "electron-vite dev",
+    "dev": "node scripts/ensure-electron.mjs && electron-vite dev",
     "build": "npm run typecheck && electron-vite build",
-    "start": "electron-vite preview",
+    "start": "node scripts/ensure-electron.mjs && electron-vite preview",
     "typecheck": "tsc --noEmit -p tsconfig.json",
     "test": "vitest run --config vitest.config.ts tests/unit",
     "test:integration": "vitest run --config vitest.config.ts tests/integration",
@@ -19,6 +19,7 @@
     "setup:fonts": "node scripts/setup-fonts.mjs",
     "gen:samples": "node scripts/gen-samples.mjs",
     "postinstall": "node scripts/setup-fonts.mjs",
+    "doctor": "node scripts/doctor.mjs",
     "dist": "npm run build && electron-builder --win --config electron-builder.yml",
     "dist:dir": "npm run build && electron-builder --win --dir --config electron-builder.yml"
   },
