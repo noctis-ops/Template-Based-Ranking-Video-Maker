@@ -1,0 +1,32 @@
+name: windows-installer
+
+# Builds the NSIS installer on a clean Windows runner (§24.1). The binary cannot be
+# produced on Linux/macOS because electron-builder needs a Windows host for NSIS.
+on:
+  workflow_dispatch:
+  push:
+    tags:
+      - 'v*'
+
+jobs:
+  build:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+      - run: npm ci
+      - name: Fetch FFmpeg
+        run: npm run setup:ffmpeg
+      - name: Typecheck & tests
+        run: |
+          npm run typecheck
+          npm run test
+      - name: Build installer
+        run: npm run dist
+      - uses: actions/upload-artifact@v4
+        with:
+          name: RankingVideoMaker-Setup
+          path: release/*.exe

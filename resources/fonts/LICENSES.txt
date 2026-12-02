@@ -1,0 +1,11 @@
+Bundled fonts (all SIL Open Font License 1.1)
+=============================================
+
+Inter      © The Inter Project Authors        https://github.com/rsms/inter
+Anton      © The Anton Project Authors        https://github.com/googlefonts/AntonFont
+Bebas Neue © The Bebas Neue Project Authors   https://github.com/dharmatype/Bebas-Neue
+Cairo      © The Cairo Project Authors        https://github.com/googlefonts/cairo
+Noto Color Emoji © Google Inc.                https://github.com/googlefonts/noto-emoji
+
+Licensed under the SIL Open Font License, Version 1.1.
+Full text: https://scripts.sil.org/OFL

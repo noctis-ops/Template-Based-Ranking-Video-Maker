@@ -1,0 +1,53 @@
+{
+  "name": "ranking-video-maker",
+  "version": "1.0.0",
+  "description": "Local Windows desktop app for template-based ranking videos (Template → Video Instance → Preview → FFmpeg → MP4)",
+  "private": true,
+  "author": "RVM",
+  "license": "UNLICENSED",
+  "main": "./out/main/index.js",
+  "scripts": {
+    "dev": "electron-vite dev",
+    "build": "npm run typecheck && electron-vite build",
+    "start": "electron-vite preview",
+    "typecheck": "tsc --noEmit -p tsconfig.json",
+    "test": "vitest run --config vitest.config.ts tests/unit",
+    "test:integration": "vitest run --config vitest.config.ts tests/integration",
+    "smoke": "vitest run --config vitest.config.ts tests/smoke",
+    "test:real": "vitest run --config vitest.config.ts tests/real-media",
+    "setup:ffmpeg": "node scripts/setup-ffmpeg.mjs",
+    "setup:fonts": "node scripts/setup-fonts.mjs",
+    "gen:samples": "node scripts/gen-samples.mjs",
+    "postinstall": "node scripts/setup-fonts.mjs",
+    "dist": "npm run build && electron-builder --win --config electron-builder.yml",
+    "dist:dir": "npm run build && electron-builder --win --dir --config electron-builder.yml"
+  },
+  "dependencies": {
+    "@expo-google-fonts/anton": "0.4.2",
+    "@expo-google-fonts/bebas-neue": "0.4.1",
+    "@expo-google-fonts/cairo": "0.4.2",
+    "@expo-google-fonts/inter": "0.4.2",
+    "@fontsource/noto-color-emoji": "5.3.2",
+    "@napi-rs/canvas": "1.2.1",
+    "react": "19.3.1",
+    "react-dom": "19.3.1",
+    "zod": "4.6.7",
+    "zustand": "5.1.0"
+  },
+  "devDependencies": {
+    "@ffmpeg-installer/ffmpeg": "1.1.0",
+    "@ffprobe-installer/ffprobe": "2.1.2",
+    "@rolldown/plugin-babel": "^0.3.0",
+    "@types/node": "22.13.14",
+    "@types/react": "19.3.3",
+    "@types/react-dom": "19.1.9",
+    "@vitejs/plugin-react": "^6.3.0",
+    "electron": "45.5.0",
+    "electron-builder": "26.18.0",
+    "electron-vite": "6.0.0",
+    "oxc-transform-react": "^0.156.0",
+    "typescript": "5.9.3",
+    "vite": "8.4.0",
+    "vitest": "5.1.2"
+  }
+}

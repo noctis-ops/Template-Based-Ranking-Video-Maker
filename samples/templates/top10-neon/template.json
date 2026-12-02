@@ -1,0 +1,203 @@
+{
+  "schemaVersion": 1,
+  "id": "tpl_3f9c2b7e-6a41-4d0b-9c1e-5b7a2f8d1e40",
+  "name": "Top 10 — Neon Dark",
+  "description": "Countdown template with big rank number",
+  "createdAt": "2025-01-15T10:00:00.000Z",
+  "updatedAt": "2025-01-15T10:00:00.000Z",
+  "canvas": {
+    "width": 1080,
+    "height": 1920,
+    "fps": 30
+  },
+  "background": {
+    "type": "gradient",
+    "color": "#0B0B14",
+    "gradient": {
+      "from": "#0B0B14",
+      "to": "#2A1B4D",
+      "angle": 180
+    },
+    "image": null,
+    "imageFit": "cover"
+  },
+  "videoBox": {
+    "rect": {
+      "x": 40,
+      "y": 590,
+      "width": 1000,
+      "height": 860
+    },
+    "fit": "fill",
+    "border": {
+      "width": 6,
+      "color": "#FFFFFF"
+    }
+  },
+  "elements": {
+    "mainTitle": {
+      "enabled": true,
+      "text": "TOP 10 CARS",
+      "rect": {
+        "x": 40,
+        "y": 90,
+        "width": 1000,
+        "height": 240
+      },
+      "style": {
+        "fontFamily": "Anton",
+        "fontSize": 120,
+        "fontWeight": 400,
+        "color": "#FFFFFF",
+        "align": "center",
+        "verticalAlign": "middle",
+        "direction": "auto",
+        "lineHeight": 1.1,
+        "letterSpacing": 2,
+        "uppercase": true,
+        "stroke": {
+          "color": "#000000",
+          "width": 6
+        },
+        "shadow": {
+          "color": "#000000AA",
+          "blur": 12,
+          "offsetX": 0,
+          "offsetY": 6
+        },
+        "background": null
+      },
+      "autoFit": {
+        "enabled": true,
+        "minFontSize": 48
+      }
+    },
+    "rankNumber": {
+      "enabled": true,
+      "text": "",
+      "rect": {
+        "x": 340,
+        "y": 340,
+        "width": 400,
+        "height": 220
+      },
+      "style": {
+        "fontFamily": "Anton",
+        "fontSize": 170,
+        "fontWeight": 400,
+        "color": "#FFD60A",
+        "align": "center",
+        "verticalAlign": "middle",
+        "direction": "ltr",
+        "lineHeight": 1,
+        "letterSpacing": 0,
+        "uppercase": false,
+        "stroke": {
+          "color": "#000000",
+          "width": 8
+        },
+        "shadow": null,
+        "background": null
+      },
+      "autoFit": {
+        "enabled": true,
+        "minFontSize": 80
+      }
+    },
+    "itemTitle": {
+      "enabled": true,
+      "text": "",
+      "rect": {
+        "x": 40,
+        "y": 1480,
+        "width": 1000,
+        "height": 200
+      },
+      "style": {
+        "fontFamily": "Inter",
+        "fontSize": 76,
+        "fontWeight": 800,
+        "color": "#FFFFFF",
+        "align": "center",
+        "verticalAlign": "middle",
+        "direction": "auto",
+        "lineHeight": 1.15,
+        "letterSpacing": 0,
+        "uppercase": false,
+        "stroke": null,
+        "shadow": {
+          "color": "#000000CC",
+          "blur": 10,
+          "offsetX": 0,
+          "offsetY": 4
+        },
+        "background": null
+      },
+      "autoFit": {
+        "enabled": true,
+        "minFontSize": 40
+      }
+    },
+    "itemSubtitle": {
+      "enabled": true,
+      "text": "",
+      "rect": {
+        "x": 40,
+        "y": 1690,
+        "width": 1000,
+        "height": 120
+      },
+      "style": {
+        "fontFamily": "Inter",
+        "fontSize": 46,
+        "fontWeight": 400,
+        "color": "#C9C9E3",
+        "align": "center",
+        "verticalAlign": "top",
+        "direction": "auto",
+        "lineHeight": 1.25,
+        "letterSpacing": 0,
+        "uppercase": false,
+        "stroke": null,
+        "shadow": null,
+        "background": null
+      },
+      "autoFit": {
+        "enabled": true,
+        "minFontSize": 28
+      }
+    }
+  },
+  "decorations": [],
+  "ranking": {
+    "direction": "countdown",
+    "startNumber": null,
+    "format": "#{n}",
+    "numerals": "latin"
+  },
+  "slots": {
+    "minCount": 1,
+    "maxCount": 20,
+    "defaultCount": 10,
+    "defaultDuration": 5
+  },
+  "transition": {
+    "type": "fade",
+    "duration": 0.25
+  },
+  "audio": {
+    "keepOriginal": true,
+    "originalVolume": 1,
+    "music": {
+      "file": null,
+      "volume": 0.25,
+      "loop": true,
+      "fadeOutSec": 1.5
+    }
+  },
+  "render": {
+    "crf": 18,
+    "preset": "medium",
+    "audioBitrate": "192k"
+  }
+}

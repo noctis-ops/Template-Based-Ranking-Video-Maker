@@ -1,0 +1,68 @@
+appId: com.rvm.rankingvideomaker
+productName: Ranking Video Maker
+copyright: Copyright © 2026 RVM
+
+directories:
+  output: release
+  buildResources: build
+
+# Only the compiled app and the runtime resources ship in the asar/extra dirs.
+files:
+  - out/**/*
+  - package.json
+  - '!**/*.map'
+  - '!**/*.ts'
+  - '!node_modules/@napi-rs/canvas-*/**'
+  - '!node_modules/electron/**'
+
+asar: true
+asarUnpack:
+  - 'node_modules/@napi-rs/canvas/**'
+  - 'node_modules/@napi-rs/canvas-*/**'
+
+# FFmpeg, the bundled fonts and the starter template must be real files on disk
+# (FFmpeg is spawned, fonts are registered from a path).
+extraResources:
+  - from: resources/bin
+    to: bin
+    filter:
+      - 'ffmpeg*'
+      - 'ffprobe*'
+  - from: resources/fonts
+    to: fonts
+    filter:
+      - '*.ttf'
+      - '*.txt'
+      - '*.md'
+  - from: resources/starter
+    to: starter
+  - from: resources/licenses
+    to: licenses
+
+win:
+  target:
+    - target: nsis
+      arch:
+        - x64
+  artifactName: ${productName}-${version}-Setup.${ext}
+  # Signing is intentionally absent (personal use; the SmartScreen warning is accepted).
+  verifyUpdateCodeSignature: false
+  requestedExecutionLevel: asInvoker
+
+nsis:
+  oneClick: false
+  perMachine: false
+  allowElevation: false
+  allowToChangeInstallationDirectory: true
+  createDesktopShortcut: true
+  createStartMenuShortcut: true
+  shortcutName: Ranking Video Maker
+  deleteAppDataOnUninstall: false
+  runAfterFinish: true
+  # per-user install: no Administrator prompt (§24.1)
+  include: build/installer.nsh
+
+portable:
+  artifactName: ${productName}-${version}-Portable.${ext}
+
+publish: null

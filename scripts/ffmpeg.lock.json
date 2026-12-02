@@ -1,0 +1,13 @@
+{
+  "$comment": "Pinned FFmpeg build for the Windows package. `npm run setup:ffmpeg -- --pin` records the SHA256 of the downloaded archive.",
+  "windows": {
+    "url": "https://github.com/BtbN/FFmpeg-Builds/releases/download/latest/ffmpeg-n9.1-latest-win64-gpl-9.1.zip",
+    "sha256": null,
+    "version": "n9.1",
+    "binaries": ["ffmpeg.exe", "ffprobe.exe"]
+  },
+  "dev": {
+    "$comment": "Non-Windows development fallback: static binaries from the npm installer packages",
+    "packages": ["@ffmpeg-installer/ffmpeg", "@ffprobe-installer/ffprobe"]
+  }
+}
